@@ -4,9 +4,11 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-[#073614] via-[#0E4D22] to-black text-white">
       <div className="max-w-5xl mx-auto px-6 py-20 text-center">
-        <div className="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#AA7C11] flex items-center justify-center text-5xl">
-          🦅
-        </div>
+        <img
+  src="/logo-srgm.png"
+  alt="Solidaritas Riders Garuda Manokwari"
+  className="w-48 h-48 mx-auto mb-6 object-contain drop-shadow-2xl"
+/>
         <h1 className="text-4xl md:text-6xl font-black tracking-tight">
           SOLIDARITAS <span className="text-[#D4AF37]">RIDERS</span>
         </h1>

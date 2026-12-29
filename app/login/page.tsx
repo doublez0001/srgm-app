@@ -14,21 +14,26 @@ export default function LoginPage() {
   const supabase = createClient()
 
   async function handleLogin(e: React.FormEvent) {
-    e.preventDefault()
-    setLoading(true)
-    setError('')
+  e.preventDefault()
+  setLoading(true)
+  setError('')
 
+  try {
     const { error } = await supabase.auth.signInWithPassword({ email, password })
 
     if (error) {
       setError(error.message)
-      setLoading(false)
       return
     }
 
     router.push('/dashboard')
     router.refresh()
+  } catch (err) {
+    setError(err instanceof Error ? err.message : 'Login gagal, coba lagi')
+  } finally {
+    setLoading(false) // WAJIB: loading selalu berhenti
   }
+}
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-[#073614] to-black flex items-center justify-center p-6">

@@ -1,3 +1,4 @@
+export const instant = false
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { Users, Wallet, TrendingUp, AlertCircle, LogOut } from 'lucide-react'

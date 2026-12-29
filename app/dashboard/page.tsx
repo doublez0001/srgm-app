@@ -1,10 +1,7 @@
-export const instant = false
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { Users, Wallet, TrendingUp, AlertCircle, LogOut } from 'lucide-react'
 import Link from 'next/link'
-
-
 
 export default async function DashboardPage() {
   const supabase = await createClient()
@@ -17,7 +14,7 @@ export default async function DashboardPage() {
     .select('*')
     .eq('id', user.id)
     .maybeSingle()
-    
+
   const periode = new Date().toISOString().slice(0, 7)
 
   const [{ count: totalAnggota }, { data: iuranBulanIni }, { data: kas }] = await Promise.all([
@@ -31,14 +28,14 @@ export default async function DashboardPage() {
     .reduce((a, b) => a + Number(b.nominal), 0) ?? 0
 
   const tunggakan = iuranBulanIni?.filter((i) => i.status !== 'lunas').length ?? 0
-client
+
   const saldoKas = kas?.reduce(
     (a, b) => a + (b.tipe === 'masuk' ? Number(b.nominal) : -Number(b.nominal)),
     0
   ) ?? 0
 
   return (
-        <main className="min-h-screen bg-black text-white p-6">
+    <main className="min-h-screen bg-black text-white p-6">
       <div className="max-w-6xl mx-auto">
         <header className="flex justify-between items-center mb-8">
           <div>
@@ -74,8 +71,6 @@ client
         </div>
       </div>
     </main>
-  )
-}
   )
 }
 

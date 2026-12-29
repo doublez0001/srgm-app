@@ -20,14 +20,12 @@ export default function LoginPage() {
 
   try {
     const { error } = await supabase.auth.signInWithPassword({ email, password })
+if (error) { setError(error.message); return }
 
-    if (error) {
-      setError(error.message)
-      return
-    }
+// Pastikan session benar-benar tersimpan
+await supabase.auth.getUser()
 
-    router.push('/dashboard')
-    router.refresh()
+window.location.href = '/dashboard'
   } catch (err) {
     setError(err instanceof Error ? err.message : 'Login gagal, coba lagi')
   } finally {

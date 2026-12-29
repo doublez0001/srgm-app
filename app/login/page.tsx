@@ -13,28 +13,57 @@ export default function LoginPage() {
   const router = useRouter()
 
   async function handleLogin(e: React.FormEvent) {
-    e.preventDefault()
-    setLoading(true)
-    setError('')
+  e.preventDefault()
+  console.log('1. HANDLER DIPANGGIL')
+  setLoading(true)
+  setError('')
 
-    const supabase = createClient() // ← di dalam handler
+  const supabase = createClient()
+  console.log('2. CLIENT:', !!supabase)
 
-    try {
-      const { error } = await supabase.auth.signInWithPassword({ email, password })
-      if (error) {
-        setError(error.message)
-        return
-      }
+  try {
+    console.log('3. MULAI SIGNIN')
+    const { error } = await supabase.auth.signInWithPassword({ email, password })
+    console.log('4. SIGNIN RESULT:', error)
 
-      window.location.href = '/dashboard'
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Login gagal, coba lagi')
-    } finally {
-      setLoading(false)
+    if (error) {
+      setError(error.message)
+      return
     }
-  }
 
-  // ... JSX sama
+    window.location.href = '/dashboard'
+  } catch (err) {
+    console.log('5. CATCH ERROR:', err)
+    setError(err instanceof Error ? err.message : 'Login gagal, coba lagi')
+  } finally {
+    setLoading(false)
+  }
+}async function handleLogin(e: React.FormEvent) {
+  e.preventDefault()
+  console.log('1. HANDLER DIPANGGIL')
+  setLoading(true)
+  setError('')
+
+  const supabase = createClient()
+  console.log('2. CLIENT:', !!supabase)
+
+  try {
+    console.log('3. MULAI SIGNIN')
+    const { error } = await supabase.auth.signInWithPassword({ email, password })
+    console.log('4. SIGNIN RESULT:', error)
+
+    if (error) {
+      setError(error.message)
+      return
+    }
+
+    window.location.href = '/dashboard'
+  } catch (err) {
+    console.log('5. CATCH ERROR:', err)
+    setError(err instanceof Error ? err.message : 'Login gagal, coba lagi')
+  } finally {
+    setLoading(false)
+  }
 }
 
   return (

@@ -31,14 +31,14 @@ export default async function DashboardPage() {
     .reduce((a, b) => a + Number(b.nominal), 0) ?? 0
 
   const tunggakan = iuranBulanIni?.filter((i) => i.status !== 'lunas').length ?? 0
-
+client
   const saldoKas = kas?.reduce(
     (a, b) => a + (b.tipe === 'masuk' ? Number(b.nominal) : -Number(b.nominal)),
     0
   ) ?? 0
 
   return (
-    <main className="min-h-screen bg-black text-white p-6">
+        <main className="min-h-screen bg-black text-white p-6">
       <div className="max-w-6xl mx-auto">
         <header className="flex justify-between items-center mb-8">
           <div>
@@ -55,9 +55,8 @@ export default async function DashboardPage() {
           >
             <LogOut size={18} /> Logout
           </Link>
-                </header>
+        </header>
 
-        {/* Tombol di luar grid */}
         <div className="mb-6 flex gap-3">
           <Link
             href="/anggota/daftar"
@@ -67,14 +66,16 @@ export default async function DashboardPage() {
           </Link>
         </div>
 
-        {/* Grid statistik */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <StatCard icon={<Users />} label="Anggota Aktif" value={totalAnggota ?? 0} />
           <StatCard icon={<TrendingUp />} label="Iuran Bulan Ini" value={`Rp ${iuranLunas.toLocaleString('id-ID')}`} />
           <StatCard icon={<AlertCircle />} label="Belum Bayar" value={tunggakan} />
           <StatCard icon={<Wallet />} label="Saldo Kas" value={`Rp ${saldoKas.toLocaleString('id-ID')}`} />
         </div>
+      </div>
     </main>
+  )
+}
   )
 }
 

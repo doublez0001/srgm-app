@@ -4,6 +4,12 @@ import { redirect } from 'next/navigation'
 import { Users, Wallet, TrendingUp, AlertCircle, LogOut } from 'lucide-react'
 import Link from 'next/link'
 
+<div className="mb-6 flex gap-3">
+  <Link href="/anggota/daftar" className="px-4 py-2 bg-[#D4AF37] text-black font-bold rounded-lg">
+    + Daftar Anggota
+  </Link>
+</div>
+
 export default async function DashboardPage() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
@@ -15,7 +21,7 @@ export default async function DashboardPage() {
     .select('*')
     .eq('id', user.id)
     .maybeSingle()
-
+    
   const periode = new Date().toISOString().slice(0, 7)
 
   const [{ count: totalAnggota }, { data: iuranBulanIni }, { data: kas }] = await Promise.all([

@@ -4,11 +4,7 @@ import { redirect } from 'next/navigation'
 import { Users, Wallet, TrendingUp, AlertCircle, LogOut } from 'lucide-react'
 import Link from 'next/link'
 
-<div className="mb-6 flex gap-3">
-  <Link href="/anggota/daftar" className="px-4 py-2 bg-[#D4AF37] text-black font-bold rounded-lg">
-    + Daftar Anggota
-  </Link>
-</div>
+
 
 export default async function DashboardPage() {
   const supabase = await createClient()
@@ -62,6 +58,14 @@ export default async function DashboardPage() {
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div className="mb-6 flex gap-3">
+          <Link
+            href="/anggota/daftar"
+            className="px-4 py-2 bg-[#D4AF37] text-black font-bold rounded-lg hover:bg-[#c4a030]"
+          >
+            + Daftar Anggota
+          </Link>
+        </div>
           <StatCard icon={<Users />} label="Anggota Aktif" value={totalAnggota ?? 0} />
           <StatCard icon={<TrendingUp />} label="Iuran Bulan Ini" value={`Rp ${iuranLunas.toLocaleString('id-ID')}`} />
           <StatCard icon={<AlertCircle />} label="Belum Bayar" value={tunggakan} />

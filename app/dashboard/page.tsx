@@ -14,7 +14,7 @@ export default async function DashboardPage() {
     .from('profiles')
     .select('*')
     .eq('id', user.id)
-    .single()
+    .maybeSingle()
 
   const periode = new Date().toISOString().slice(0, 7)
 

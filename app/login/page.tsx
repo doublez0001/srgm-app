@@ -11,26 +11,30 @@ export default function LoginPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const router = useRouter()
-  const supabase = createClient()
 
   async function handleLogin(e: React.FormEvent) {
-  e.preventDefault()
-  setLoading(true)
-  setError('')
+    e.preventDefault()
+    setLoading(true)
+    setError('')
 
-  try {
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
-if (error) { setError(error.message); return }
+    const supabase = createClient() // ← di dalam handler
 
-// Pastikan session benar-benar tersimpan
-await supabase.auth.getUser()
+    try {
+      const { error } = await supabase.auth.signInWithPassword({ email, password })
+      if (error) {
+        setError(error.message)
+        return
+      }
 
-window.location.href = '/dashboard'
-  } catch (err) {
-    setError(err instanceof Error ? err.message : 'Login gagal, coba lagi')
-  } finally {
-    setLoading(false) // WAJIB: loading selalu berhenti
+      window.location.href = '/dashboard'
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Login gagal, coba lagi')
+    } finally {
+      setLoading(false)
+    }
   }
+
+  // ... JSX sama
 }
 
   return (

@@ -3,6 +3,8 @@ import { redirect } from 'next/navigation'
 import { Users, Wallet, TrendingUp, AlertCircle, LogOut } from 'lucide-react'
 import Link from 'next/link'
 
+export const instant = false  // ← tambahkan di sini
+
 export default async function DashboardPage() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()

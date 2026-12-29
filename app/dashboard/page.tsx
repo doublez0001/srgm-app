@@ -55,10 +55,10 @@ export default async function DashboardPage() {
           >
             <LogOut size={18} /> Logout
           </Link>
-        </header>
+                </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="mb-6 flex gap-3">
+        {/* Tombol di luar grid */}
+        <div className="mb-6 flex gap-3">
           <Link
             href="/anggota/daftar"
             className="px-4 py-2 bg-[#D4AF37] text-black font-bold rounded-lg hover:bg-[#c4a030]"
@@ -66,12 +66,14 @@ export default async function DashboardPage() {
             + Daftar Anggota
           </Link>
         </div>
+
+        {/* Grid statistik */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <StatCard icon={<Users />} label="Anggota Aktif" value={totalAnggota ?? 0} />
           <StatCard icon={<TrendingUp />} label="Iuran Bulan Ini" value={`Rp ${iuranLunas.toLocaleString('id-ID')}`} />
           <StatCard icon={<AlertCircle />} label="Belum Bayar" value={tunggakan} />
           <StatCard icon={<Wallet />} label="Saldo Kas" value={`Rp ${saldoKas.toLocaleString('id-ID')}`} />
         </div>
-      </div>
     </main>
   )
 }

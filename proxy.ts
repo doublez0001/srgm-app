@@ -23,11 +23,17 @@ export async function proxy(request: NextRequest) {
     }
   )
 
-  await supabase.auth.getUser()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  // Sementara: hanya /dashboard yang wajib login
+  // /anggota dibebaskan dulu agar modul bisa diuji
+  if (!user && request.nextUrl.pathname.startsWith('/dashboard')) {
+    return NextResponse.redirect(new URL('/login', request.url))
+  }
 
   return supabaseResponse
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/anggota/:path*', '/api/:path*'],
+  matcher: ['/dashboard/:path*', '/api/:path*'],
 }

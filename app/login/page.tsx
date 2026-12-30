@@ -18,14 +18,13 @@ export default function LoginPage() {
     const supabase = createClient()
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({ email, password })
+     const { error } = await supabase.auth.signInWithPassword({ email, password })
+if (error) { setError(error.message); return }
 
-      if (error) {
-        setError(error.message)
-        return
-      }
+// Paksa Supabase menulis cookie session
+await supabase.auth.getSession()
 
-      window.location.href = '/dashboard'
+window.location.href = '/dashboard'
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login gagal, coba lagi')
     } finally {

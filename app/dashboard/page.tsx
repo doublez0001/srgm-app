@@ -28,6 +28,20 @@ export default function DashboardPage() {
             className="px-4 py-2 bg-[#D4AF37] text-black font-bold rounded-lg hover:bg-[#c4a030]"
           >
             + Daftar Anggota
+            <div className="mb-6 flex gap-3">
+  <Link
+    href="/anggota/daftar"
+    className="px-4 py-2 bg-[#D4AF37] text-black font-bold rounded-lg hover:bg-[#c4a030]"
+  >
+    + Daftar Anggota
+  </Link>
+  <Link
+    href="/anggota"
+    className="px-4 py-2 border-2 border-[#D4AF37] text-[#D4AF37] font-bold rounded-lg hover:bg-[#D4AF37]/10"
+  >
+    Daftar Anggota
+  </Link>
+</div>
           </Link>
         </div>
 

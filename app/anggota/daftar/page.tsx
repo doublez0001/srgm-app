@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { createClient } from '@/lib/supabase/client'
 
 export default function DaftarAnggotaPage() {
   const router = useRouter()
@@ -17,6 +18,8 @@ export default function DaftarAnggotaPage() {
     setSuccess('')
 
     const form = new FormData(e.currentTarget)
+    const supabase = createClient()
+
     const data = {
       nama_lengkap: form.get('nama_lengkap') as string,
       nik: form.get('nik') as string,
@@ -31,14 +34,8 @@ export default function DaftarAnggotaPage() {
     }
 
     try {
-      const res = await fetch('/api/anggota', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      })
-
-      const json = await res.json()
-      if (!res.ok) throw new Error(json.error || 'Gagal mendaftar')
+      const { error } = await supabase.from('anggota').insert(data)
+      if (error) throw error
 
       setSuccess('Pendaftaran berhasil! Tunggu verifikasi admin.')
       setTimeout(() => router.push('/dashboard'), 2000)

@@ -35,7 +35,9 @@ export default function DaftarAnggotaPage() {
 
     try {
       const { error } = await supabase.from('anggota').insert(data)
-      if (error) throw error
+      if (error) {
+  throw new Error(error.message)
+}
 
       setSuccess('Pendaftaran berhasil! Tunggu verifikasi admin.')
       setTimeout(() => router.push('/dashboard'), 2000)

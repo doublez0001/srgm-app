@@ -40,7 +40,7 @@ export default function DaftarAnggotaPage() {
 }
 
       setSuccess('Pendaftaran berhasil! Tunggu verifikasi admin.')
-      setTimeout(() => router.push('/dashboard'), 2000)
+      setTimeout(() => router.push('/login'), 2000)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Gagal mendaftar')
     } finally {

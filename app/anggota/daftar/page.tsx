@@ -3,56 +3,51 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/client'
 
 export default function DaftarAnggotaPage() {
   const router = useRouter()
-  const supabase = createClient()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-  e.preventDefault()
-  setLoading(true)
-  setError('')
-  setSuccess('')
+    e.preventDefault()
+    setLoading(true)
+    setError('')
+    setSuccess('')
 
-  const form = new FormData(e.currentTarget)
-  const data = {
-    nama_lengkap: form.get('nama_lengkap') as string,
-    nik: form.get('nik') as string,
-    no_hp: form.get('no_hp') as string,
-    email: form.get('email') as string,
-    alamat: form.get('alamat') as string,
-    kecamatan: form.get('kecamatan') as string,
-    jenis_ojol: form.get('jenis_ojol') as string,
-    plat_nomor: form.get('plat_nomor') as string,
-    merk_motor: form.get('merk_motor') as string,
-    no_sim: form.get('no_sim') as string,
-  }
-
-  try {
-    const res = await fetch('/api/anggota', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    })
-
-    const json = await res.json()
-
-    if (!res.ok) {
-      throw new Error(json.error || 'Gagal mendaftar')
+    const form = new FormData(e.currentTarget)
+    const data = {
+      nama_lengkap: form.get('nama_lengkap') as string,
+      nik: form.get('nik') as string,
+      no_hp: form.get('no_hp') as string,
+      email: form.get('email') as string,
+      alamat: form.get('alamat') as string,
+      kecamatan: form.get('kecamatan') as string,
+      jenis_ojol: form.get('jenis_ojol') as string,
+      plat_nomor: form.get('plat_nomor') as string,
+      merk_motor: form.get('merk_motor') as string,
+      no_sim: form.get('no_sim') as string,
     }
 
-    setSuccess('Pendaftaran berhasil! Tunggu verifikasi admin.')
-    setTimeout(() => router.push('/dashboard'), 2000)
-  } catch (err) {
-    setError(err instanceof Error ? err.message : 'Gagal mendaftar')
-  } finally {
-    setLoading(false)
+    try {
+      const res = await fetch('/api/anggota', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      })
+
+      const json = await res.json()
+      if (!res.ok) throw new Error(json.error || 'Gagal mendaftar')
+
+      setSuccess('Pendaftaran berhasil! Tunggu verifikasi admin.')
+      setTimeout(() => router.push('/dashboard'), 2000)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal mendaftar')
+    } finally {
+      setLoading(false)
+    }
   }
-}
 
   return (
     <main className="min-h-screen bg-black text-white p-6">

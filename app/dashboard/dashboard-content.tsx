@@ -34,12 +34,18 @@ export default async function DashboardContent() {
   ) ?? 0
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-      <StatCard icon={<Users />} label="Anggota Aktif" value={totalAnggota ?? 0} />
-      <StatCard icon={<TrendingUp />} label="Iuran Bulan Ini" value={`Rp ${iuranLunas.toLocaleString('id-ID')}`} />
-      <StatCard icon={<AlertCircle />} label="Belum Bayar" value={tunggakan} />
-      <StatCard icon={<Wallet />} label="Saldo Kas" value={`Rp ${saldoKas.toLocaleString('id-ID')}`} />
-    </div>
+    <>
+      <p className="text-gray-400 text-sm mb-6">
+        Halo, {profile?.nama_lengkap || user.email} — Role: {profile?.role || 'anggota'}
+      </p>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <StatCard icon={<Users />} label="Anggota Aktif" value={totalAnggota ?? 0} />
+        <StatCard icon={<TrendingUp />} label="Iuran Bulan Ini" value={`Rp ${iuranLunas.toLocaleString('id-ID')}`} />
+        <StatCard icon={<AlertCircle />} label="Belum Bayar" value={tunggakan} />
+        <StatCard icon={<Wallet />} label="Saldo Kas" value={`Rp ${saldoKas.toLocaleString('id-ID')}`} />
+      </div>
+    </>
   )
 }
 

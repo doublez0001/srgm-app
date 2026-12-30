@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 
@@ -10,61 +9,29 @@ export default function LoginPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-  const router = useRouter()
 
   async function handleLogin(e: React.FormEvent) {
-  e.preventDefault()
-  console.log('1. HANDLER DIPANGGIL')
-  setLoading(true)
-  setError('')
+    e.preventDefault()
+    setLoading(true)
+    setError('')
 
-  const supabase = createClient()
-  console.log('2. CLIENT:', !!supabase)
+    const supabase = createClient()
 
-  try {
-    console.log('3. MULAI SIGNIN')
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
-    console.log('4. SIGNIN RESULT:', error)
+    try {
+      const { error } = await supabase.auth.signInWithPassword({ email, password })
 
-    if (error) {
-      setError(error.message)
-      return
+      if (error) {
+        setError(error.message)
+        return
+      }
+
+      window.location.href = '/dashboard'
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Login gagal, coba lagi')
+    } finally {
+      setLoading(false)
     }
-
-    window.location.href = '/dashboard'
-  } catch (err) {
-    console.log('5. CATCH ERROR:', err)
-    setError(err instanceof Error ? err.message : 'Login gagal, coba lagi')
-  } finally {
-    setLoading(false)
   }
-}async function handleLogin(e: React.FormEvent) {
-  e.preventDefault()
-  console.log('1. HANDLER DIPANGGIL')
-  setLoading(true)
-  setError('')
-
-  const supabase = createClient()
-  console.log('2. CLIENT:', !!supabase)
-
-  try {
-    console.log('3. MULAI SIGNIN')
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
-    console.log('4. SIGNIN RESULT:', error)
-
-    if (error) {
-      setError(error.message)
-      return
-    }
-
-    window.location.href = '/dashboard'
-  } catch (err) {
-    console.log('5. CATCH ERROR:', err)
-    setError(err instanceof Error ? err.message : 'Login gagal, coba lagi')
-  } finally {
-    setLoading(false)
-  }
-}
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-[#073614] to-black flex items-center justify-center p-6">

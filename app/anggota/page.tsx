@@ -5,7 +5,6 @@ import { redirect } from 'next/navigation'
 export default async function AnggotaListPage() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-
   if (!user) redirect('/login')
 
   const { data: anggota } = await supabase
@@ -57,10 +56,7 @@ export default async function AnggotaListPage() {
                     </span>
                   </td>
                   <td className="px-4 py-3">
-                    <Link
-                      href={`/anggota/${a.id}`}
-                      className="text-[#D4AF37] hover:underline"
-                    >
+                    <Link href={`/anggota/${a.id}`} className="text-[#D4AF37] hover:underline">
                       Detail
                     </Link>
                   </td>

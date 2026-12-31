@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import ExportButton from './export-button'
 
-export const dynamic = 'force-dynamic'
+export const instant = false
 
 export default async function LaporanPage() {
   const supabase = await createClient()

@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 import Link from 'next/link'
 import KasForm from './kas-form'
 
-export const dynamic = 'force-dynamic'
+export const instant = false
 
 export default function KasTambahPage() {
   return (

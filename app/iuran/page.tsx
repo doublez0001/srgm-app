@@ -1,7 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 
-export const dynamic = 'force-dynamic'
+export const instant = false
 
 export default async function IuranPage() {
   const supabase = await createClient()

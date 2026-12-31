@@ -5,7 +5,7 @@ import { Suspense } from 'react'
 import VerifikasiButton from './verifikasi-button'
 import KartuAnggota from './kartu-anggota'
 
-export const dynamic = 'force-dynamic'
+export const instant = false
 
 export default async function AnggotaDetailPage({
   params,

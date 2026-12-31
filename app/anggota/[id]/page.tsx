@@ -23,9 +23,7 @@ export default async function AnggotaDetailPage({
     return (
       <main className="min-h-screen bg-black text-white p-6">
         <div className="max-w-4xl mx-auto">
-          <Link href="/anggota" className="text-[#D4AF37] text-sm">
-            ← Kembali
-          </Link>
+          <Link href="/anggota" className="text-[#D4AF37] text-sm">← Kembali</Link>
           <p className="mt-6 text-gray-400">Anggota tidak ditemukan</p>
         </div>
       </main>
@@ -36,9 +34,7 @@ export default async function AnggotaDetailPage({
     <main className="min-h-screen bg-black text-white p-6">
       <div className="max-w-4xl mx-auto">
         <div className="mb-6">
-          <Link href="/anggota" className="text-[#D4AF37] text-sm">
-            ← Kembali ke Daftar
-          </Link>
+          <Link href="/anggota" className="text-[#D4AF37] text-sm">← Kembali ke Daftar</Link>
         </div>
 
         <h1 className="text-3xl font-black mb-2">

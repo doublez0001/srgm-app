@@ -1,3 +1,6 @@
+const supabase = await createClient()
+const { data: { user } } = await supabase.auth.getUser()
+if (!user) redirect('/login')
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import VerifikasiButton from './verifikasi-button'

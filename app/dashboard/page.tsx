@@ -35,6 +35,12 @@ export default function DashboardPage() {
           >
             Daftar Anggota
           </Link>
+          <Link
+  href="/iuran"
+  className="px-4 py-2 border-2 border-[#D4AF37] text-[#D4AF37] font-bold rounded-lg hover:bg-[#D4AF37]/10"
+>
+  Iuran Bulanan
+</Link>
         </div>
 
         <Suspense fallback={<div className="text-gray-400">Memuat dashboard...</div>}>

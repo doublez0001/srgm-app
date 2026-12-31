@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import VerifikasiButton from './verifikasi-button'
+import KartuAnggota from './kartu-anggota'
 
 export const instant = false
 
@@ -68,6 +69,8 @@ export default async function AnggotaDetailPage({
             </span>
           )}
         </div>
+
+        <KartuAnggota anggota={anggota} />
       </div>
     </main>
   )

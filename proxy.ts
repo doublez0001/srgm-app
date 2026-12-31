@@ -25,8 +25,6 @@ export async function proxy(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser()
 
-  // Sementara: hanya /dashboard yang wajib login
-  // /anggota dibebaskan dulu agar modul bisa diuji
   if (!user && request.nextUrl.pathname.startsWith('/dashboard')) {
     return NextResponse.redirect(new URL('/login', request.url))
   }

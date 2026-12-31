@@ -1,12 +1,10 @@
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
-import { redirect } from 'next/navigation'
+
 export const instant = false
 
 export default async function AnggotaListPage() {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) redirect('/login')
 
   const { data: anggota } = await supabase
     .from('anggota')
@@ -21,9 +19,13 @@ export default async function AnggotaListPage() {
             <h1 className="text-3xl font-black">
               Daftar <span className="text-[#D4AF37]">Anggota</span>
             </h1>
-            <p className="text-gray-400 text-sm">Total: {anggota?.length ?? 0} anggota</p>
+            <p className="text-gray-400 text-sm">
+              Total: {anggota?.length ?? 0} anggota
+            </p>
           </div>
-          <Link href="/dashboard" className="text-[#D4AF37] text-sm">← Dashboard</Link>
+          <Link href="/dashboard" className="text-[#D4AF37] text-sm">
+            ← Dashboard
+          </Link>
         </div>
 
         <div className="bg-white/5 border border-[#D4AF37]/30 rounded-2xl overflow-hidden">
@@ -48,21 +50,29 @@ export default async function AnggotaListPage() {
                   <td className="px-4 py-3">{a.jenis_ojol}</td>
                   <td className="px-4 py-3">{a.plat_nomor}</td>
                   <td className="px-4 py-3">
-                    <span className={`px-2 py-1 rounded text-xs ${
-                      a.status === 'aktif' ? 'bg-green-500/20 text-green-400' :
-                      a.status === 'pending' ? 'bg-yellow-500/20 text-yellow-400' :
-                      'bg-red-500/20 text-red-400'
-                    }`}>
+                    <span
+                      className={`px-2 py-1 rounded text-xs ${
+                        a.status === 'aktif'
+                          ? 'bg-green-500/20 text-green-400'
+                          : a.status === 'pending'
+                          ? 'bg-yellow-500/20 text-yellow-400'
+                          : 'bg-red-500/20 text-red-400'
+                      }`}
+                    >
                       {a.status}
                     </span>
                   </td>
                   <td className="px-4 py-3">
-                    <Link href={`/anggota/${a.id}`} className="text-[#D4AF37] hover:underline">
+                    <Link
+                      href={`/anggota/${a.id}`}
+                      className="text-[#D4AF37] hover:underline"
+                    >
                       Detail
                     </Link>
                   </td>
                 </tr>
               ))}
+
               {(!anggota || anggota.length === 0) && (
                 <tr>
                   <td colSpan={7} className="px-4 py-8 text-center text-gray-400">

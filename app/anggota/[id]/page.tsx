@@ -8,8 +8,11 @@ import AdminNav from '../../components/AdminNav'
 import VerifikasiButton from './verifikasi-button'
 import KartuAnggota from './kartu-anggota'
 
+export const instant = false
+
 export default function AnggotaDetailPage() {
   const params = useParams()
+  // ... sisanya sama
   const id = params.id as string
   const [loading, setLoading] = useState(true)
   const [anggota, setAnggota] = useState<any>(null)

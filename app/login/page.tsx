@@ -25,6 +25,9 @@ export default function LoginPage() {
         return
       }
 
+      // Tunggu cookie ditulis oleh supabase-ssr
+      await new Promise((r) => setTimeout(r, 500))
+
       window.location.href = '/dashboard'
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login gagal')

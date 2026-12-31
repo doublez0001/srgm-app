@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { createClient } from '@/lib/supabase/client'
 
 export default function LoginPage() {
   const [email, setEmail] = useState('')
@@ -14,17 +15,13 @@ export default function LoginPage() {
     setLoading(true)
     setError('')
 
+    const supabase = createClient()
+
     try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
-      })
+      const { error } = await supabase.auth.signInWithPassword({ email, password })
 
-      const json = await res.json()
-
-      if (!res.ok) {
-        setError(json.error || 'Login gagal')
+      if (error) {
+        setError(error.message)
         return
       }
 

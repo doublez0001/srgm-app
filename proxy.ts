@@ -23,29 +23,12 @@ export async function proxy(request: NextRequest) {
     }
   )
 
-  // JANGAN hapus baris ini — ini yang me-refresh session
-  const { data: { user } } = await supabase.auth.getUser()
-
-  const protectedPaths = ['/dashboard', '/anggota', '/iuran', '/kas', '/laporan']
-  const isProtected = protectedPaths.some((p) => request.nextUrl.pathname.startsWith(p))
-  const isPublicDaftar = request.nextUrl.pathname === '/anggota/daftar'
-
-  if (!user && isProtected && !isPublicDaftar) {
-    const url = request.nextUrl.clone()
-    url.pathname = '/login'
-    return NextResponse.redirect(url)
-  }
+  // Hanya refresh session — JANGAN redirect di sini
+  await supabase.auth.getUser()
 
   return supabaseResponse
 }
 
 export const config = {
-  matcher: [
-    '/dashboard/:path*',
-    '/anggota/:path*',
-    '/iuran/:path*',
-    '/kas/:path*',
-    '/laporan/:path*',
-    '/api/:path*',
-  ],
+  matcher: ['/dashboard/:path*', '/anggota/:path*', '/iuran/:path*', '/kas/:path*', '/laporan/:path*', '/api/:path*'],
 }

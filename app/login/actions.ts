@@ -3,7 +3,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 
-export async function signInAction(formData: FormData) {
+export async function signInAction(formData: FormData): Promise<void> {
   const email = formData.get('email') as string
   const password = formData.get('password') as string
 
@@ -15,7 +15,8 @@ export async function signInAction(formData: FormData) {
   })
 
   if (error) {
-    return { error: error.message }
+    // Redirect balik ke login dengan query error
+    redirect(`/login?error=${encodeURIComponent(error.message)}`)
   }
 
   redirect('/dashboard')

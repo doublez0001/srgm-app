@@ -1,7 +1,14 @@
 import Link from 'next/link'
 import { signInAction } from './actions'
 
-export default function LoginPage() {
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>
+}) {
+  const params = await searchParams
+  const errorMessage = params.error
+
   return (
     <main className="min-h-screen bg-gradient-to-b from-[#073614] to-black flex items-center justify-center p-6">
       <div className="w-full max-w-md bg-white/5 border border-[#D4AF37]/30 rounded-2xl p-8">
@@ -12,6 +19,12 @@ export default function LoginPage() {
           </h1>
           <p className="text-gray-400 text-sm mt-2">Masuk ke sistem komunitas</p>
         </div>
+
+        {errorMessage && (
+          <div className="mb-4 bg-red-500/10 border border-red-500/40 text-red-300 text-sm px-4 py-2 rounded-xl">
+            {errorMessage}
+          </div>
+        )}
 
         <form action={signInAction} className="space-y-4">
           <div>

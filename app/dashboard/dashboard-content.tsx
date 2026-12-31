@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { createClient } from '@/lib/supabase/client'
+import { createBrowserSupabase } from '@/lib/supabase/browser'
 import { Users, Wallet, TrendingUp, AlertCircle } from 'lucide-react'
 
 export default function DashboardContent() {
@@ -15,13 +15,9 @@ export default function DashboardContent() {
 
   useEffect(() => {
     async function load() {
-      const supabase = createClient()
+      const supabase = createBrowserSupabase()
       const { data: { user } } = await supabase.auth.getUser()
-
-      if (!user) {
-        setLoading(false)
-        return
-      }
+      if (!user) { setLoading(false); return }
 
       setEmail(user.email || '')
 
@@ -50,10 +46,7 @@ export default function DashboardContent() {
   }, [])
 
   if (loading) return <p className="text-gray-400">Memuat dashboard...</p>
-
-  if (!profile && !email) {
-    return <p className="text-gray-400">Silakan login terlebih dahulu.</p>
-  }
+  if (!profile && !email) return <p className="text-gray-400">Silakan login terlebih dahulu.</p>
 
   return (
     <>

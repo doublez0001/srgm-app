@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/client'
+import { createBrowserSupabase } from '@/lib/supabase/browser'
 
 export default function LoginPage() {
   const [email, setEmail] = useState('')
@@ -15,7 +15,7 @@ export default function LoginPage() {
     setLoading(true)
     setError('')
 
-    const supabase = createClient()
+    const supabase = createBrowserSupabase()
 
     try {
       const { error } = await supabase.auth.signInWithPassword({ email, password })
@@ -24,9 +24,6 @@ export default function LoginPage() {
         setError(error.message)
         return
       }
-
-      // Tunggu cookie ditulis oleh supabase-ssr
-      await new Promise((r) => setTimeout(r, 500))
 
       window.location.href = '/dashboard'
     } catch (err) {

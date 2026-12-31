@@ -17,7 +17,10 @@ export default function DashboardPage() {
               <p className="text-gray-400 text-sm">Sistem Manajemen Komunitas</p>
             </div>
           </div>
-          <Link href="/api/auth/signout" className="flex items-center gap-2 px-4 py-2 border border-red-500/40 text-red-400 rounded-xl hover:bg-red-500/10">
+          <Link
+            href="/api/auth/signout"
+            className="flex items-center gap-2 px-4 py-2 border border-red-500/40 text-red-400 rounded-xl hover:bg-red-500/10"
+          >
             <LogOut size={18} /> Logout
           </Link>
         </header>

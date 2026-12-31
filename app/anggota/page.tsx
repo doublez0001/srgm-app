@@ -1,14 +1,29 @@
-import { createClient } from '@/lib/supabase/server'
+'use client'
+
+import { useEffect, useState } from 'react'
+import { createBrowserSupabase } from '@/lib/supabase/browser'
 import Link from 'next/link'
 
-export const instant = false
+export default function AnggotaListPage() {
+  const [loading, setLoading] = useState(true)
+  const [anggota, setAnggota] = useState<any[]>([])
 
-export default async function AnggotaListPage() {
-  const supabase = await createClient()
-  const { data: anggota } = await supabase
-    .from('anggota')
-    .select('*')
-    .order('created_at', { ascending: false })
+  useEffect(() => {
+    async function load() {
+      const supabase = createBrowserSupabase()
+      const { data } = await supabase
+        .from('anggota')
+        .select('*')
+        .order('created_at', { ascending: false })
+      setAnggota(data ?? [])
+      setLoading(false)
+    }
+    load()
+  }, [])
+
+  if (loading) {
+    return <main className="min-h-screen bg-black text-white p-6 flex items-center justify-center">Memuat...</main>
+  }
 
   return (
     <main className="min-h-screen bg-black text-white p-6">
@@ -18,7 +33,7 @@ export default async function AnggotaListPage() {
             <h1 className="text-3xl font-black">
               Daftar <span className="text-[#D4AF37]">Anggota</span>
             </h1>
-            <p className="text-gray-400 text-sm">Total: {anggota?.length ?? 0} anggota</p>
+            <p className="text-gray-400 text-sm">Total: {anggota.length} anggota</p>
           </div>
           <Link href="/dashboard" className="text-[#D4AF37] text-sm">← Dashboard</Link>
         </div>
@@ -37,7 +52,7 @@ export default async function AnggotaListPage() {
               </tr>
             </thead>
             <tbody>
-              {anggota?.map((a) => (
+              {anggota.map((a) => (
                 <tr key={a.id} className="border-t border-white/10">
                   <td className="px-4 py-3 font-mono">{a.no_anggota}</td>
                   <td className="px-4 py-3">{a.nama_lengkap}</td>
@@ -60,7 +75,7 @@ export default async function AnggotaListPage() {
                   </td>
                 </tr>
               ))}
-              {(!anggota || anggota.length === 0) && (
+              {anggota.length === 0 && (
                 <tr>
                   <td colSpan={7} className="px-4 py-8 text-center text-gray-400">
                     Belum ada anggota terdaftar

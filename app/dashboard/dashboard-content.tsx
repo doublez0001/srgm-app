@@ -1,13 +1,19 @@
 import { createClient } from '@/lib/supabase/server'
-import { redirect } from 'next/navigation'
 import { Users, Wallet, TrendingUp, AlertCircle } from 'lucide-react'
 
-export const dynamic = 'force-dynamic'
+export const instant = false
 
 export default async function DashboardContent() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) redirect('/login')
+
+  if (!user) {
+    return (
+      <p className="text-gray-400">
+        Silakan login terlebih dahulu untuk melihat data dashboard.
+      </p>
+    )
+  }
 
   const { data: profile } = await supabase
     .from('profiles')

@@ -9,11 +9,7 @@ export default function DashboardPage() {
       <div className="max-w-6xl mx-auto">
         <header className="flex justify-between items-center mb-8">
           <div className="flex items-center gap-3">
-            <img
-              src="/logo-srgm.png"
-              alt="Logo SRGM"
-              className="w-14 h-14 object-contain"
-            />
+            <img src="/logo-srgm.png" alt="Logo SRGM" className="w-14 h-14 object-contain" />
             <div>
               <h1 className="text-3xl font-black">
                 Dashboard <span className="text-[#D4AF37]">SRGM</span>
@@ -21,10 +17,7 @@ export default function DashboardPage() {
               <p className="text-gray-400 text-sm">Sistem Manajemen Komunitas</p>
             </div>
           </div>
-          <Link
-            href="/api/auth/signout"
-            className="flex items-center gap-2 px-4 py-2 border border-red-500/40 text-red-400 rounded-xl hover:bg-red-500/10"
-          >
+          <Link href="/api/auth/signout" className="flex items-center gap-2 px-4 py-2 border border-red-500/40 text-red-400 rounded-xl hover:bg-red-500/10">
             <LogOut size={18} /> Logout
           </Link>
         </header>

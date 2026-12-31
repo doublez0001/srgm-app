@@ -7,7 +7,7 @@ export async function POST(request: NextRequest) {
 
   const supabase = await createClient()
 
-  const { error } = await supabase.auth.signInWithPassword({
+  const { data, error } = await supabase.auth.signInWithPassword({
     email,
     password,
   })
@@ -16,5 +16,28 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 401 })
   }
 
-  return NextResponse.json({ success: true })
+  // Ambil session untuk cookie
+  const { data: { session } } = await supabase.auth.getSession()
+
+  const response = NextResponse.json({ success: true })
+
+  // Tulis cookie session Supabase ke response
+  if (session) {
+    response.cookies.set('sb-access-token', session.access_token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 60 * 60 * 24 * 7, // 7 hari
+      path: '/',
+    })
+    response.cookies.set('sb-refresh-token', session.refresh_token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 60 * 60 * 24 * 30,
+      path: '/',
+    })
+  }
+
+  return response
 }

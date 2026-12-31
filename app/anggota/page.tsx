@@ -1,14 +1,10 @@
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
-import { redirect } from 'next/navigation'
 
 export const instant = false
 
 export default async function AnggotaListPage() {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) redirect('/login')
-
   const { data: anggota } = await supabase
     .from('anggota')
     .select('*')

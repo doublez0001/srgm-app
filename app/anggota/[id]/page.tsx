@@ -1,6 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
-import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
 import VerifikasiButton from './verifikasi-button'
 import KartuAnggota from './kartu-anggota'
@@ -14,8 +13,6 @@ export default async function AnggotaDetailPage({
 }) {
   const { id } = await params
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) redirect('/login')
 
   const { data: anggota } = await supabase
     .from('anggota')

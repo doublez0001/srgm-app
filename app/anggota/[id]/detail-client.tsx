@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import { createBrowserSupabase } from '@/lib/supabase/browser'
-import AdminNav from '../../../components/AdminNav'
+import AdminNav from '../../components/AdminNav'
 import VerifikasiButton from './verifikasi-button'
 import KartuAnggota from './kartu-anggota'
 

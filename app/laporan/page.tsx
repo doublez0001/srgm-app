@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import ExportButton from './export-button'
 
-export const instant = false
+export const dynamic = 'force-dynamic'
 
 export default async function LaporanPage() {
   const supabase = await createClient()
@@ -16,7 +16,6 @@ export default async function LaporanPage() {
   const totalMasuk = kas?.filter((k) => k.tipe === 'masuk').reduce((a, b) => a + Number(b.nominal), 0) ?? 0
   const totalKeluar = kas?.filter((k) => k.tipe === 'keluar').reduce((a, b) => a + Number(b.nominal), 0) ?? 0
   const saldo = totalMasuk - totalKeluar
-
   const totalIuranLunas = iuran?.filter((i) => i.status === 'lunas').reduce((a, b) => a + Number(b.nominal), 0) ?? 0
 
   return (
@@ -24,14 +23,10 @@ export default async function LaporanPage() {
       <div className="max-w-6xl mx-auto">
         <div className="flex justify-between items-center mb-6">
           <div>
-            <h1 className="text-3xl font-black">
-              Laporan <span className="text-[#D4AF37]">SRGM</span>
-            </h1>
+            <h1 className="text-3xl font-black">Laporan <span className="text-[#D4AF37]">SRGM</span></h1>
             <p className="text-gray-400 text-sm">Rekap anggota, iuran, dan kas komunitas</p>
           </div>
-          <Link href="/dashboard" className="text-[#D4AF37] text-sm">
-            ← Dashboard
-          </Link>
+          <Link href="/dashboard" className="text-[#D4AF37] text-sm">← Dashboard</Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
@@ -42,11 +37,7 @@ export default async function LaporanPage() {
         </div>
 
         <div className="mb-6">
-          <ExportButton
-            anggota={anggota ?? []}
-            iuran={iuran ?? []}
-            kas={kas ?? []}
-          />
+          <ExportButton anggota={anggota ?? []} iuran={iuran ?? []} kas={kas ?? []} />
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
@@ -61,19 +52,17 @@ export default async function LaporanPage() {
                 </tr>
               </thead>
               <tbody>
-                {[...new Set(iuran?.map((i) => i.periode) ?? [])]
-                  .slice(0, 12)
-                  .map((p) => {
-                    const lunas = iuran?.filter((i) => i.periode === p && i.status === 'lunas').length ?? 0
-                    const belum = iuran?.filter((i) => i.periode === p && i.status !== 'lunas').length ?? 0
-                    return (
-                      <tr key={p} className="border-t border-white/10">
-                        <td className="py-2">{p}</td>
-                        <td className="py-2 text-green-400">{lunas}</td>
-                        <td className="py-2 text-yellow-400">{belum}</td>
-                      </tr>
-                    )
-                  })}
+                {[...new Set(iuran?.map((i) => i.periode) ?? [])].slice(0, 12).map((p) => {
+                  const lunas = iuran?.filter((i) => i.periode === p && i.status === 'lunas').length ?? 0
+                  const belum = iuran?.filter((i) => i.periode === p && i.status !== 'lunas').length ?? 0
+                  return (
+                    <tr key={p} className="border-t border-white/10">
+                      <td className="py-2">{p}</td>
+                      <td className="py-2 text-green-400">{lunas}</td>
+                      <td className="py-2 text-yellow-400">{belum}</td>
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
           </div>

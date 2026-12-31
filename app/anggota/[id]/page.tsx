@@ -1,13 +1,11 @@
-const supabase = await createClient()
-const { data: { user } } = await supabase.auth.getUser()
-if (!user) redirect('/login')
-  import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
+import { Suspense } from 'react'
 import VerifikasiButton from './verifikasi-button'
 import KartuAnggota from './kartu-anggota'
 
-export const instant = false
+export const dynamic = 'force-dynamic'
 
 export default async function AnggotaDetailPage({
   params,
@@ -16,6 +14,8 @@ export default async function AnggotaDetailPage({
 }) {
   const { id } = await params
   const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) redirect('/login')
 
   const { data: anggota } = await supabase
     .from('anggota')
@@ -70,7 +70,9 @@ export default async function AnggotaDetailPage({
           )}
         </div>
 
-        <KartuAnggota anggota={anggota} />
+        <Suspense fallback={<div className="text-gray-400">Memuat kartu...</div>}>
+          <KartuAnggota anggota={anggota} />
+        </Suspense>
       </div>
     </main>
   )

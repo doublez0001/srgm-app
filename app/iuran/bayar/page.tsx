@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import BayarForm from './bayar-form'
 
-export const instant = false
+export const dynamic = 'force-dynamic'
 
 export default async function BayarIuranPage() {
   const supabase = await createClient()

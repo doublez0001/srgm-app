@@ -23,21 +23,11 @@ export async function proxy(request: NextRequest) {
     }
   )
 
-  const { data: { user } } = await supabase.auth.getUser()
-
-  const protectedPaths = ['/dashboard', '/anggota', '/iuran', '/kas', '/laporan']
-  const isProtected = protectedPaths.some((p) => request.nextUrl.pathname.startsWith(p))
-
-  // /anggota/daftar boleh publik (form pendaftaran)
-  const isPublicDaftar = request.nextUrl.pathname === '/anggota/daftar'
-
-  if (!user && isProtected && !isPublicDaftar) {
-    return NextResponse.redirect(new URL('/login', request.url))
-  }
+  await supabase.auth.getUser()
 
   return supabaseResponse
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/anggota/:path*', '/iuran/:path*', '/kas/:path*', '/laporan/:path*', '/api/:path*'],
+  matcher: ['/api/:path*'],
 }

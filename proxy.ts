@@ -23,7 +23,6 @@ export async function proxy(request: NextRequest) {
     }
   )
 
-  // Hanya refresh session — JANGAN redirect di sini
   await supabase.auth.getUser()
 
   return supabaseResponse

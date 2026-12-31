@@ -21,10 +21,14 @@ export default async function KasPage() {
       <div className="max-w-6xl mx-auto">
         <div className="flex justify-between items-center mb-6">
           <div>
-            <h1 className="text-3xl font-black">Kas <span className="text-[#D4AF37]">Komunitas</span></h1>
+            <h1 className="text-3xl font-black">
+              Kas <span className="text-[#D4AF37]">Komunitas</span>
+            </h1>
             <p className="text-gray-400 text-sm">Buku kas pemasukan & pengeluaran</p>
           </div>
-          <Link href="/dashboard" className="text-[#D4AF37] text-sm">← Dashboard</Link>
+          <Link href="/dashboard" className="text-[#D4AF37] text-sm">
+            ← Dashboard
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
@@ -34,7 +38,9 @@ export default async function KasPage() {
         </div>
 
         <div className="mb-4 flex gap-3">
-          <Link href="/kas/tambah" className="px-4 py-2 bg-[#D4AF37] text-black font-bold rounded-lg">+ Catat Transaksi</Link>
+          <Link href="/kas/tambah" className="px-4 py-2 bg-[#D4AF37] text-black font-bold rounded-lg">
+            + Catat Transaksi
+          </Link>
         </div>
 
         <div className="bg-white/5 border border-[#D4AF37]/30 rounded-2xl overflow-hidden">
@@ -53,7 +59,13 @@ export default async function KasPage() {
                 <tr key={k.id} className="border-t border-white/10">
                   <td className="px-4 py-3">{k.tanggal}</td>
                   <td className="px-4 py-3">
-                    <span className={`px-2 py-1 rounded text-xs ${k.tipe === 'masuk' ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}`}>
+                    <span
+                      className={`px-2 py-1 rounded text-xs ${
+                        k.tipe === 'masuk'
+                          ? 'bg-green-500/20 text-green-400'
+                          : 'bg-red-500/20 text-red-400'
+                      }`}
+                    >
                       {k.tipe}
                     </span>
                   </td>
@@ -63,7 +75,11 @@ export default async function KasPage() {
                 </tr>
               ))}
               {(!kas || kas.length === 0) && (
-                <tr><td colSpan={5} className="px-4 py-8 text-center text-gray-400">Belum ada transaksi kas</td></tr>
+                <tr>
+                  <td colSpan={5} className="px-4 py-8 text-center text-gray-400">
+                    Belum ada transaksi kas
+                  </td>
+                </tr>
               )}
             </tbody>
           </table>

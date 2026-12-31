@@ -33,9 +33,18 @@ export default function KartuAnggota({
 
       <div className="w-full max-w-md bg-gradient-to-br from-[#0E4D22] via-[#073614] to-black border-2 border-[#D4AF37] rounded-2xl p-5 text-white shadow-xl">
         <div className="flex justify-between items-start mb-4">
-          <div>
-            <p className="text-xs text-[#F7E08B] tracking-widest">SOLIDARITAS RIDERS GARUDA</p>
-            <p className="text-xs text-[#F7E08B] tracking-widest">MANOKWARI</p>
+          <div className="flex items-center gap-3">
+            <img
+              src="/logo-srgm.png"
+              alt="Logo SRGM"
+              className="w-12 h-12 object-contain"
+            />
+            <div>
+              <p className="text-xs text-[#F7E08B] tracking-widest">
+                SOLIDARITAS RIDERS GARUDA
+              </p>
+              <p className="text-xs text-[#F7E08B] tracking-widest">MANOKWARI</p>
+            </div>
           </div>
           <span
             className={`px-2 py-1 rounded text-xs font-bold ${

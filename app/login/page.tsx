@@ -18,13 +18,14 @@ export default function LoginPage() {
     const supabase = createClient()
 
     try {
-     const { error } = await supabase.auth.signInWithPassword({ email, password })
-if (error) { setError(error.message); return }
+      const { error } = await supabase.auth.signInWithPassword({ email, password })
 
-// Paksa Supabase menulis cookie session
-await supabase.auth.getSession()
+      if (error) {
+        setError(error.message)
+        return
+      }
 
-window.location.href = '/dashboard'
+      window.location.href = '/dashboard'
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login gagal, coba lagi')
     } finally {
@@ -36,6 +37,11 @@ window.location.href = '/dashboard'
     <main className="min-h-screen bg-gradient-to-b from-[#073614] to-black flex items-center justify-center p-6">
       <div className="w-full max-w-md bg-white/5 border border-[#D4AF37]/30 rounded-2xl p-8">
         <div className="text-center mb-8">
+          <img
+            src="/logo-srgm.png"
+            alt="Logo SRGM"
+            className="w-24 h-24 mx-auto mb-4 object-contain"
+          />
           <h1 className="text-3xl font-black text-white">
             Login <span className="text-[#D4AF37]">SRGM</span>
           </h1>

@@ -40,11 +40,7 @@ export default function LoginPage() {
     <main className="min-h-screen bg-gradient-to-b from-[#073614] to-black flex items-center justify-center p-6">
       <div className="w-full max-w-md bg-white/5 border border-[#D4AF37]/30 rounded-2xl p-8">
         <div className="text-center mb-8">
-          <img
-            src="/logo-srgm.png"
-            alt="Logo SRGM"
-            className="w-24 h-24 mx-auto mb-4 object-contain"
-          />
+          <img src="/logo-srgm.png" alt="Logo SRGM" className="w-24 h-24 mx-auto mb-4 object-contain" />
           <h1 className="text-3xl font-black text-white">
             Login <span className="text-[#D4AF37]">SRGM</span>
           </h1>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { createBrowserSupabase } from '@/lib/supabase/browser'
 
@@ -9,6 +9,11 @@ export default function KasForm() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+  const [tanggal, setTanggal] = useState('')
+
+  useEffect(() => {
+    setTanggal(new Date().toISOString().slice(0, 10))
+  }, [])
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -36,7 +41,14 @@ export default function KasForm() {
     <form onSubmit={handleSubmit} className="glass rounded-2xl p-6 space-y-4">
       <div>
         <label className="block text-sm text-gray-400 mb-1">Tanggal *</label>
-        <input name="tanggal" type="date" required defaultValue={new Date().toISOString().slice(0, 10)} className="w-full px-3 py-2 bg-black border border-white/20 rounded-lg text-white" />
+        <input
+          name="tanggal"
+          type="date"
+          required
+          value={tanggal}
+          onChange={(e) => setTanggal(e.target.value)}
+          className="w-full px-3 py-2 bg-black border border-white/20 rounded-lg text-white"
+        />
       </div>
       <div>
         <label className="block text-sm text-gray-400 mb-1">Tipe *</label>

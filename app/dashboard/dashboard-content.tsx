@@ -20,16 +20,10 @@ export default function DashboardContent() {
       if (!user) { setLoading(false); return }
 
       setEmail(user.email || '')
-
-      const { data: prof } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', user.id)
-        .maybeSingle()
+      const { data: prof } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle()
       setProfile(prof)
 
       const periode = new Date().toISOString().slice(0, 7)
-
       const [{ count }, { data: iuran }, { data: kas }] = await Promise.all([
         supabase.from('anggota').select('*', { count: 'exact', head: true }).eq('status', 'aktif'),
         supabase.from('iuran').select('nominal, status').eq('periode', periode),
@@ -45,16 +39,16 @@ export default function DashboardContent() {
     load()
   }, [])
 
-  if (loading) return <p className="text-gray-400">Memuat dashboard...</p>
+  if (loading) return <p className="text-gray-400 animate-pulse">Memuat dashboard...</p>
   if (!profile && !email) return <p className="text-gray-400">Silakan login terlebih dahulu.</p>
 
   return (
     <>
       <p className="text-gray-400 text-sm mb-6">
-        Halo, {profile?.nama_lengkap || email} — Role: {profile?.role || 'anggota'}
+        Halo, <span className="text-[#D4AF37] font-bold">{profile?.nama_lengkap || email}</span> — Role: {profile?.role || 'anggota'}
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
         <StatCard icon={<Users />} label="Anggota Aktif" value={totalAnggota} />
         <StatCard icon={<TrendingUp />} label="Iuran Bulan Ini" value={`Rp ${iuranLunas.toLocaleString('id-ID')}`} />
         <StatCard icon={<AlertCircle />} label="Belum Bayar" value={tunggakan} />
@@ -66,8 +60,8 @@ export default function DashboardContent() {
 
 function StatCard({ icon, label, value }: { icon: React.ReactNode; label: string; value: string | number }) {
   return (
-    <div className="bg-white/5 border border-[#D4AF37]/30 rounded-2xl p-5">
-      <div className="text-[#D4AF37]">{icon}</div>
+    <div className="glass rounded-2xl p-5 hover:border-[#D4AF37]/60 transition group">
+      <div className="text-[#D4AF37] group-hover:scale-110 transition">{icon}</div>
       <p className="text-sm text-gray-400 mt-2">{label}</p>
       <p className="text-2xl font-black text-white mt-1">{value}</p>
     </div>

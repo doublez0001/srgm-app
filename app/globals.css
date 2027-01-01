@@ -24,7 +24,7 @@ body {
   }
 }
 
-/* ============ KARTU ANGGOTA (CONTOH) ============ */
+/* ============ KARTU ANGGOTA ============ */
 .kartu-wrapper {
   width: 85.6mm;
   height: 53.98mm;
@@ -261,29 +261,3 @@ body {
   letter-spacing: 0.4mm;
   font-weight: 500;
 }
-/* ============ KARTU ANGGOTA ============ */
-.kartu-wrapper { ... }
-.kartu-anggota { ... }
-.kartu-pattern { ... }
-.kartu-logo { ... }
-.kartu-judul { ... }
-.kartu-judul-top { ... }
-.kartu-judul-main { ... }
-.kartu-judul-sub { ... }
-.kartu-judul-bottom { ... }
-.kartu-label { ... }
-.kartu-kartu-label { ... }
-.kartu-srgm { ... }
-.kartu-data { ... }
-.kartu-data-label { ... }
-.kartu-data-value { ... }
-.kartu-mono { ... }
-.kartu-kanan-bawah { ... }
-.kartu-chip { ... }
-.kartu-hologram { ... }
-.kartu-qr { ... }
-.kartu-qr img { ... }
-.kartu-qr-placeholder { ... }
-.kartu-footer { ... }
-.kartu-footer-url { ... }
-.kartu-footer-tagline { ... }

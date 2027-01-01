@@ -10,6 +10,7 @@ export function createBrowserSupabase() {
         storage: typeof window !== 'undefined' ? window.localStorage : undefined,
         autoRefreshToken: true,
         detectSessionInUrl: true,
+        lock: async (_name, _acquireTimeout, fn) => fn(),
       },
     }
   )

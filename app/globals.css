@@ -24,240 +24,242 @@ body {
   }
 }
 
-/* ============ KARTU ANGGOTA ============ */
-.kartu-wrapper {
-  width: 85.6mm;
-  height: 53.98mm;
-}
+@layer components {
+  /* ============ KARTU ANGGOTA ============ */
+  .kartu-wrapper {
+    width: 85.6mm;
+    height: 53.98mm;
+  }
 
-.kartu-anggota {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 3mm;
-  overflow: hidden;
-  font-family: 'Inter', sans-serif;
-  color: #fff;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
+  .kartu-anggota {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 3mm;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
 
-.kartu-pattern {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
+  .kartu-pattern {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
 
-.kartu-logo {
-  position: absolute;
-  top: 5%;
-  left: 3%;
-  z-index: 2;
-  width: 17%;
-}
+  .kartu-logo {
+    position: absolute;
+    top: 5%;
+    left: 3%;
+    z-index: 2;
+    width: 17%;
+  }
 
-.kartu-logo img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
+  .kartu-logo img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
 
-.kartu-judul {
-  position: absolute;
-  top: 6%;
-  left: 22%;
-  z-index: 2;
-  line-height: 0.95;
-}
+  .kartu-judul {
+    position: absolute;
+    top: 6%;
+    left: 22%;
+    z-index: 2;
+    line-height: 0.95;
+  }
 
-.kartu-judul-top {
-  font-size: 3.8mm;
-  letter-spacing: 0.6mm;
-  color: #fff;
-  font-weight: 700;
-}
+  .kartu-judul-top {
+    font-size: 3.8mm;
+    letter-spacing: 0.6mm;
+    color: #fff;
+    font-weight: 700;
+  }
 
-.kartu-judul-main {
-  font-size: 10mm;
-  font-weight: 900;
-  color: #fff;
-  letter-spacing: -0.3mm;
-  font-style: italic;
-}
+  .kartu-judul-main {
+    font-size: 10mm;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.3mm;
+    font-style: italic;
+  }
 
-.kartu-judul-sub {
-  font-size: 7.5mm;
-  font-weight: 900;
-  color: #D4AF37;
-  letter-spacing: 0.2mm;
-  font-style: italic;
-}
+  .kartu-judul-sub {
+    font-size: 7.5mm;
+    font-weight: 900;
+    color: #D4AF37;
+    letter-spacing: 0.2mm;
+    font-style: italic;
+  }
 
-.kartu-judul-bottom {
-  font-size: 3.8mm;
-  letter-spacing: 0.8mm;
-  color: #fff;
-  font-weight: 600;
-}
+  .kartu-judul-bottom {
+    font-size: 3.8mm;
+    letter-spacing: 0.8mm;
+    color: #fff;
+    font-weight: 600;
+  }
 
-.kartu-label {
-  position: absolute;
-  top: 6%;
-  right: 3%;
-  z-index: 2;
-  text-align: right;
-  font-size: 3mm;
-  letter-spacing: 0.4mm;
-  font-weight: 700;
-  line-height: 1.5;
-  border-right: 0.3mm solid #D4AF37;
-  padding-right: 2mm;
-}
+  .kartu-label {
+    position: absolute;
+    top: 6%;
+    right: 3%;
+    z-index: 2;
+    text-align: right;
+    font-size: 3mm;
+    letter-spacing: 0.4mm;
+    font-weight: 700;
+    line-height: 1.5;
+    border-right: 0.3mm solid #D4AF37;
+    padding-right: 2mm;
+  }
 
-.kartu-label p:first-child {
-  color: #D4AF37;
-}
+  .kartu-label p:first-child {
+    color: #D4AF37;
+  }
 
-.kartu-label p:last-child {
-  color: #fff;
-  font-weight: 500;
-}
+  .kartu-label p:last-child {
+    color: #fff;
+    font-weight: 500;
+  }
 
-.kartu-kartu-label {
-  position: absolute;
-  top: 40%;
-  left: 3%;
-  z-index: 2;
-}
+  .kartu-kartu-label {
+    position: absolute;
+    top: 40%;
+    left: 3%;
+    z-index: 2;
+  }
 
-.kartu-kartu-label p:first-child {
-  font-size: 3mm;
-  letter-spacing: 0.7mm;
-  color: #D4AF37;
-  font-weight: 600;
-  margin-bottom: 1mm;
-}
+  .kartu-kartu-label p:first-child {
+    font-size: 3mm;
+    letter-spacing: 0.7mm;
+    color: #D4AF37;
+    font-weight: 600;
+    margin-bottom: 1mm;
+  }
 
-.kartu-srgm {
-  font-size: 16mm;
-  font-weight: 900;
-  color: #fff;
-  line-height: 1;
-  letter-spacing: -0.5mm;
-  font-family: 'Georgia', serif;
-}
+  .kartu-srgm {
+    font-size: 16mm;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+    letter-spacing: -0.5mm;
+    font-family: 'Georgia', serif;
+  }
 
-.kartu-srgm span {
-  font-size: 3.5mm;
-  color: #D4AF37;
-  font-style: italic;
-  margin-left: 2mm;
-  font-weight: 500;
-  font-family: 'Inter', sans-serif;
-}
+  .kartu-srgm span {
+    font-size: 3.5mm;
+    color: #D4AF37;
+    font-style: italic;
+    margin-left: 2mm;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+  }
 
-.kartu-data {
-  position: absolute;
-  bottom: 14%;
-  left: 3%;
-  z-index: 2;
-  display: flex;
-  gap: 6mm;
-}
+  .kartu-data {
+    position: absolute;
+    bottom: 14%;
+    left: 3%;
+    z-index: 2;
+    display: flex;
+    gap: 6mm;
+  }
 
-.kartu-data-label {
-  font-size: 2.2mm;
-  letter-spacing: 0.4mm;
-  color: #D4AF37;
-  font-weight: 600;
-  margin-bottom: 0.7mm;
-}
+  .kartu-data-label {
+    font-size: 2.2mm;
+    letter-spacing: 0.4mm;
+    color: #D4AF37;
+    font-weight: 600;
+    margin-bottom: 0.7mm;
+  }
 
-.kartu-data-value {
-  font-size: 3.2mm;
-  color: #fff;
-  font-weight: 700;
-}
+  .kartu-data-value {
+    font-size: 3.2mm;
+    color: #fff;
+    font-weight: 700;
+  }
 
-.kartu-mono {
-  font-family: monospace;
-  letter-spacing: 0.3mm;
-}
+  .kartu-mono {
+    font-family: monospace;
+    letter-spacing: 0.3mm;
+  }
 
-.kartu-kanan-bawah {
-  position: absolute;
-  bottom: 14%;
-  right: 3%;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 2.5mm;
-}
+  .kartu-kanan-bawah {
+    position: absolute;
+    bottom: 14%;
+    right: 3%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 2.5mm;
+  }
 
-.kartu-chip {
-  width: 9mm;
-  height: auto;
-}
+  .kartu-chip {
+    width: 9mm;
+    height: auto;
+  }
 
-.kartu-hologram {
-  width: 9mm;
-  height: 9mm;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #F7E08B, #D4AF37, #F7E08B, #AA7C11);
-  background-size: 200% 200%;
-  animation: hologramShift 3s ease-in-out infinite;
-}
+  .kartu-hologram {
+    width: 9mm;
+    height: 9mm;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #F7E08B, #D4AF37, #F7E08B, #AA7C11);
+    background-size: 200% 200%;
+    animation: hologramShift 3s ease-in-out infinite;
+  }
 
-@keyframes hologramShift {
-  0%, 100% { background-position: 0% 0%; }
-  50% { background-position: 100% 100%; }
-}
+  @keyframes hologramShift {
+    0%, 100% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+  }
 
-.kartu-qr {
-  width: 15mm;
-  height: 15mm;
-  background: #fff;
-  border: 0.4mm solid #D4AF37;
-  border-radius: 1mm;
-  padding: 0.5mm;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+  .kartu-qr {
+    width: 15mm;
+    height: 15mm;
+    background: #fff;
+    border: 0.4mm solid #D4AF37;
+    border-radius: 1mm;
+    padding: 0.5mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-.kartu-qr img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
+  .kartu-qr img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
 
-.kartu-qr-placeholder {
-  width: 100%;
-  height: 100%;
-  background: #ddd;
-  border-radius: 0.5mm;
-}
+  .kartu-qr-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #ddd;
+    border-radius: 0.5mm;
+  }
 
-.kartu-footer {
-  position: absolute;
-  bottom: 3%;
-  left: 3%;
-  right: 3%;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 2.2mm;
-  color: #F7E08B;
-}
+  .kartu-footer {
+    position: absolute;
+    bottom: 3%;
+    left: 3%;
+    right: 3%;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 2.2mm;
+    color: #F7E08B;
+  }
 
-.kartu-footer-url {
-  font-weight: 600;
-  letter-spacing: 0.3mm;
-}
+  .kartu-footer-url {
+    font-weight: 600;
+    letter-spacing: 0.3mm;
+  }
 
-.kartu-footer-tagline {
-  letter-spacing: 0.4mm;
-  font-weight: 500;
+  .kartu-footer-tagline {
+    letter-spacing: 0.4mm;
+    font-weight: 500;
+  }
 }

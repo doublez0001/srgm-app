@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { createBrowserSupabase } from '@/lib/supabase/browser'
-import { LayoutDashboard, Users, Wallet, Receipt, FileBarChart, LogOut } from 'lucide-react'
+import { LayoutDashboard, Users, Wallet, Receipt, FileBarChart, LogOut, Settings } from 'lucide-react'
 
 const menu = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -11,6 +11,7 @@ const menu = [
   { href: '/iuran', label: 'Iuran', icon: Receipt },
   { href: '/kas', label: 'Kas', icon: Wallet },
   { href: '/laporan', label: 'Laporan', icon: FileBarChart },
+  { href: '/admin-tools', label: 'Tools', icon: Settings },
 ]
 
 export default function AdminNav() {

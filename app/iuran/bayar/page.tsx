@@ -1,5 +1,6 @@
+import { Suspense } from 'react'
 import Link from 'next/link'
-import AdminNav from '../../components/AdminNav'
+import AdminNav from '../../../components/AdminNav'
 import BayarForm from './bayar-form'
 
 export default function BayarIuranPage() {
@@ -13,7 +14,9 @@ export default function BayarIuranPage() {
           </div>
           <h1 className="text-3xl font-black mb-2">Bayar <span className="text-[#D4AF37]">Iuran</span></h1>
           <p className="text-gray-400 text-sm mb-6">Rp 15.000/bulan • bisa bayar beberapa bulan sekaligus</p>
-          <BayarForm />
+          <Suspense fallback={<div className="text-gray-400">Memuat form...</div>}>
+            <BayarForm />
+          </Suspense>
         </div>
       </main>
     </>

@@ -25,7 +25,18 @@ export default function LoginPage() {
         return
       }
 
-      window.location.href = '/dashboard'
+      // Cek apakah user admin atau anggota
+const { data: prof } = await supabase
+  .from('profiles')
+  .select('role')
+  .eq('id', user.id)
+  .maybeSingle()
+
+if (prof?.role === 'admin') {
+  window.location.href = '/dashboard'
+} else {
+  window.location.href = '/member'
+}
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login gagal')
     } finally {

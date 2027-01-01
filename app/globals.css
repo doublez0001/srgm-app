@@ -24,7 +24,7 @@ body {
   }
 }
 
-@layer components {
+
  /* ============ KARTU ANGGOTA ============ */
 .kartu-wrapper {
   width: 85.6mm !important;

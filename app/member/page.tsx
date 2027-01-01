@@ -13,6 +13,11 @@ export default function MemberPage() {
   const [user, setUser] = useState<any>(null)
   const [anggota, setAnggota] = useState<any>(null)
   const [iuran, setIuran] = useState<any[]>([])
+  const [periodeIni, setPeriodeIni] = useState('')
+
+  useEffect(() => {
+    setPeriodeIni(new Date().toISOString().slice(0, 7))
+  }, [])
 
   useEffect(() => {
     async function load() {
@@ -26,7 +31,6 @@ export default function MemberPage() {
 
       setUser(user)
 
-      // Cari data anggota berdasarkan user_id atau email
       const { data: a } = await supabase
         .from('anggota')
         .select('*')
@@ -56,7 +60,6 @@ export default function MemberPage() {
     router.push('/login')
   }
 
-  const periodeIni = new Date().toISOString().slice(0, 7)
   const iuranBulanIni = iuran.find((i) => i.periode === periodeIni)
   const totalTunggakan = iuran.filter((i) => i.status !== 'lunas').reduce((a, b) => a + Number(b.nominal), 0)
   const totalLunas = iuran.filter((i) => i.status === 'lunas').reduce((a, b) => a + Number(b.nominal), 0)

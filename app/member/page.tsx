@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { createBrowserSupabase } from '@/lib/supabase/browser'
 import Link from 'next/link'
 import KartuAnggota from '@/app/anggota/[id]/kartu-anggota'
-import { LogOut, Wallet, AlertCircle, CheckCircle } from 'lucide-react'
+import { LogOut, Wallet, AlertCircle, CheckCircle, Megaphone } from 'lucide-react'
 
 export default function MemberPage() {
   const router = useRouter()
@@ -13,6 +13,7 @@ export default function MemberPage() {
   const [user, setUser] = useState<any>(null)
   const [anggota, setAnggota] = useState<any>(null)
   const [iuran, setIuran] = useState<any[]>([])
+  const [pengumuman, setPengumuman] = useState<any[]>([])
   const [periodeIni, setPeriodeIni] = useState('')
 
   useEffect(() => {
@@ -47,6 +48,13 @@ export default function MemberPage() {
           .order('periode', { ascending: false })
         setIuran(i ?? [])
       }
+
+      const { data: p } = await supabase
+        .from('pengumuman')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(5)
+      setPengumuman(p ?? [])
 
       setLoading(false)
     }
@@ -136,6 +144,29 @@ export default function MemberPage() {
 
             <div className="mb-6">
               <KartuAnggota anggota={anggota} />
+            </div>
+
+            <div className="glass rounded-2xl p-5 mb-6">
+              <h2 className="text-lg font-bold text-[#D4AF37] mb-4 flex items-center gap-2">
+                <Megaphone size={20} /> Pengumuman
+              </h2>
+              {pengumuman.length === 0 ? (
+                <p className="text-gray-400 text-sm">Belum ada pengumuman</p>
+              ) : (
+                <div className="space-y-3">
+                  {pengumuman.map((p) => (
+                    <div key={p.id} className="border-l-2 border-[#D4AF37] pl-3">
+                      <p className="font-semibold">{p.judul}</p>
+                      <p className="text-gray-300 text-sm whitespace-pre-wrap mt-1">{p.isi}</p>
+                      <p className="text-xs text-gray-500 mt-1">
+                        {new Date(p.created_at).toLocaleDateString('id-ID', {
+                          day: 'numeric', month: 'long', year: 'numeric',
+                        })}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="glass rounded-2xl p-5">

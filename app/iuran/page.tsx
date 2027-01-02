@@ -13,13 +13,18 @@ export default function IuranPage() {
   const [totalKas, setTotalKas] = useState(0)
   const [search, setSearch] = useState('')
   const [filterStatus, setFilterStatus] = useState<'semua' | 'lunas' | 'belum'>('semua')
+  const [periodeIni, setPeriodeIni] = useState('')
+
+  useEffect(() => {
+    setPeriodeIni(new Date().toISOString().slice(0, 7))
+  }, [])
 
   useEffect(() => {
     async function load() {
       const supabase = createBrowserSupabase()
       const [{ data: a }, { data: i }, { data: k }] = await Promise.all([
         supabase.from('anggota').select('*').eq('status', 'aktif').order('no_anggota'),
-        supabase.from('iuran').select('*').order('periode', { ascending: false }),
+        supabase.from('iuran').select('*'),
         supabase.from('kas_transaksi').select('tipe, nominal'),
       ])
       setAnggota(a ?? [])
@@ -30,12 +35,17 @@ export default function IuranPage() {
     load()
   }, [])
 
-  const totalIuran = iuran.filter((x) => x.status === 'lunas').reduce((a, b) => a + Number(b.nominal), 0)
+  // Filter hanya bulan berjalan
+  const iuranBulanIni = useMemo(() => {
+    if (!periodeIni) return []
+    return iuran.filter((i) => i.periode === periodeIni)
+  }, [iuran, periodeIni])
 
-  // Filter + sort
+  const totalIuran = iuranBulanIni.filter((x) => x.status === 'lunas').reduce((a, b) => a + Number(b.nominal), 0)
+
   const filtered = useMemo(() => {
     const map = new Map(anggota.map((a) => [a.id, a]))
-    return iuran
+    return iuranBulanIni
       .map((i) => ({
         ...i,
         anggota: map.get(i.anggota_id),
@@ -51,15 +61,12 @@ export default function IuranPage() {
         )
       })
       .sort((a, b) => {
-        // Sort: belum dulu, lalu lunas — atau sebaliknya
-        if (a.status === b.status) {
-          return (a.anggota?.no_anggota ?? '').localeCompare(b.anggota?.no_anggota ?? '')
-        }
-        // 'belum' dulu (yang perlu ditindak), lalu 'lunas'
         const order = { belum: 0, telat: 1, lunas: 2 }
-        return (order[a.status as keyof typeof order] ?? 0) - (order[b.status as keyof typeof order] ?? 0)
+        const diff = (order[a.status as keyof typeof order] ?? 0) - (order[b.status as keyof typeof order] ?? 0)
+        if (diff !== 0) return diff
+        return (a.anggota?.no_anggota ?? '').localeCompare(b.anggota?.no_anggota ?? '')
       })
-  }, [iuran, anggota, search, filterStatus])
+  }, [iuranBulanIni, anggota, search, filterStatus])
 
   return (
     <>
@@ -69,7 +76,9 @@ export default function IuranPage() {
           <div className="flex justify-between items-center mb-6">
             <div>
               <h1 className="text-3xl font-black">Iuran <span className="text-[#D4AF37]">Bulanan</span></h1>
-              <p className="text-gray-400 text-sm">Rp 15.000/bulan • mulai Januari 2027</p>
+              <p className="text-gray-400 text-sm">
+                Periode: <span className="text-[#D4AF37] font-mono">{periodeIni}</span> • Rp 15.000/bulan
+              </p>
             </div>
             <Link href="/iuran/bayar" className="px-4 py-2 bg-[#D4AF37] text-black font-bold rounded-lg hover:bg-[#F7E08B] transition">
               + Bayar Iuran
@@ -78,11 +87,10 @@ export default function IuranPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
             <StatBox label="Anggota Aktif" value={anggota.length} />
-            <StatBox label="Total Iuran Lunas" value={`Rp ${totalIuran.toLocaleString('id-ID')}`} warna="text-green-400" />
+            <StatBox label={`Iuran Lunas (${periodeIni})`} value={`Rp ${totalIuran.toLocaleString('id-ID')}`} warna="text-green-400" />
             <StatBox label="Saldo Kas" value={`Rp ${totalKas.toLocaleString('id-ID')}`} warna="text-[#D4AF37]" />
           </div>
 
-          {/* Search + Filter */}
           <div className="glass rounded-2xl p-4 mb-4 flex flex-col sm:flex-row gap-3">
             <div className="flex-1 relative">
               <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -150,7 +158,9 @@ export default function IuranPage() {
                   {filtered.length === 0 && (
                     <tr>
                       <td colSpan={7} className="px-4 py-10 text-center text-gray-400">
-                        {search || filterStatus !== 'semua' ? 'Tidak ada data yang cocok' : 'Belum ada data iuran'}
+                        {search || filterStatus !== 'semua'
+                          ? 'Tidak ada data yang cocok'
+                          : `Belum ada tagihan untuk periode ${periodeIni}`}
                       </td>
                     </tr>
                   )}

@@ -15,12 +15,21 @@ export default function AnggotaDetailClient() {
   const id = params.id as string
   const [loading, setLoading] = useState(true)
   const [anggota, setAnggota] = useState<any>(null)
+  const [iuran, setIuran] = useState<any[]>([])
 
   useEffect(() => {
     async function load() {
       const supabase = createBrowserSupabase()
       const { data } = await supabase.from('anggota').select('*').eq('id', id).maybeSingle()
       setAnggota(data)
+
+      const { data: i } = await supabase
+        .from('iuran')
+        .select('*')
+        .eq('anggota_id', id)
+        .order('periode', { ascending: true })
+      setIuran(i ?? [])
+
       setLoading(false)
     }
     load()
@@ -85,6 +94,41 @@ export default function AnggotaDetailClient() {
                       💰 Bayar Iuran
                     </button>
                   </>
+                )}
+              </div>
+
+              {/* Riwayat Iuran */}
+              <div className="glass rounded-2xl p-5 mt-6">
+                <h2 className="text-lg font-bold text-[#D4AF37] mb-4">Riwayat Iuran</h2>
+                {iuran.length === 0 ? (
+                  <p className="text-gray-400 text-sm">Belum ada riwayat iuran</p>
+                ) : (
+                  <div className="space-y-2">
+                    {iuran.map((i) => (
+                      <div key={i.id} className="flex justify-between items-center border-b border-white/10 pb-2">
+                        <div>
+                          <p className="font-semibold">{i.periode}</p>
+                          <p className="text-xs text-gray-400">
+                            {i.metode || '-'} • {i.tgl_bayar || '-'}
+                          </p>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-bold">Rp {Number(i.nominal).toLocaleString('id-ID')}</p>
+                          <span
+                            className={`text-xs px-2 py-1 rounded ${
+                              i.status === 'lunas'
+                                ? 'bg-green-500/20 text-green-400'
+                                : i.status === 'telat'
+                                ? 'bg-red-500/20 text-red-400'
+                                : 'bg-yellow-500/20 text-yellow-400'
+                            }`}
+                          >
+                            {i.status}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 )}
               </div>
 

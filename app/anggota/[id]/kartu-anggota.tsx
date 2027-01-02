@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import QRCode from 'qrcode'
+import { sensorNIK } from '@/lib/utils'
 
 export default function KartuAnggota({
   anggota,
@@ -87,7 +88,7 @@ export default function KartuAnggota({
           </div>
           <div>
             <p className="text-gray-300">NIK</p>
-            <p className="font-mono text-xs">{anggota.nik}</p>
+            <p className="font-mono text-xs">{sensorNIK(anggota.nik)}</p>
           </div>
         </div>
 

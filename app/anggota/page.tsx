@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { createBrowserSupabase } from '@/lib/supabase/browser'
+import { sensorNIK } from '@/lib/utils'
 import Link from 'next/link'
 import AdminNav from '../components/AdminNav'
 
@@ -57,7 +58,7 @@ export default function AnggotaListPage() {
                     <tr key={a.id} className="border-t border-white/10 hover:bg-white/5 transition">
                       <td className="px-4 py-3 font-mono text-[#D4AF37]">{a.no_anggota}</td>
                       <td className="px-4 py-3 font-semibold">{a.nama_lengkap}</td>
-                      <td className="px-4 py-3 text-gray-400">{a.nik}</td>
+                      <td className="px-4 py-3 text-gray-400 font-mono">{sensorNIK(a.nik)}</td>
                       <td className="px-4 py-3 hidden md:table-cell">{a.jenis_ojol}</td>
                       <td className="px-4 py-3 hidden md:table-cell font-mono">{a.plat_nomor}</td>
                       <td className="px-4 py-3">

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { createBrowserSupabase } from '@/lib/supabase/browser'
+import { sensorNIK } from '@/lib/utils'
 import AdminNav from '../../components/AdminNav'
 import VerifikasiButton from './verifikasi-button'
 import KartuAnggota from './kartu-anggota'
@@ -57,7 +58,7 @@ export default function AnggotaDetailClient() {
 
               <div className="glass rounded-2xl p-6 grid md:grid-cols-2 gap-4">
                 <Info label="Nama Lengkap" value={anggota.nama_lengkap} />
-                <Info label="NIK" value={anggota.nik} />
+                <Info label="NIK" value={sensorNIK(anggota.nik)} />
                 <Info label="No HP" value={anggota.no_hp} />
                 <Info label="Email" value={anggota.email || '-'} />
                 <Info label="Alamat" value={anggota.alamat} />

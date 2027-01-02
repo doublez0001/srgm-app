@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createBrowserSupabase } from '@/lib/supabase/browser'
+import { sensorNIK } from '@/lib/utils'
 import Link from 'next/link'
 import KartuAnggota from '@/app/anggota/[id]/kartu-anggota'
 import { LogOut, Wallet, AlertCircle, CheckCircle, Megaphone } from 'lucide-react'

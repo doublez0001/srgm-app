@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { createBrowserSupabase } from '@/lib/supabase/browser'
-import { Users, Wallet, TrendingUp, AlertCircle, Bell, UserCheck, Clock, Calendar } from 'lucide-react'
+import { Users, Wallet, TrendingUp, AlertCircle, Bell, UserCheck, Clock, Calendar, CheckCircle } from 'lucide-react'
 import Link from 'next/link'
 
 export default function DashboardContent() {
@@ -14,7 +14,6 @@ export default function DashboardContent() {
   const [tunggakan, setTunggakan] = useState(0)
   const [saldoKas, setSaldoKas] = useState(0)
 
-  // Notifikasi
   const [pendingAnggota, setPendingAnggota] = useState(0)
   const [belumBayarBulanIni, setBelumBayarBulanIni] = useState(0)
   const [tunggakanList, setTunggakanList] = useState<any[]>([])
@@ -52,11 +51,9 @@ export default function DashboardContent() {
       setTunggakan(iuran?.filter((i) => i.status !== 'lunas').length ?? 0)
       setSaldoKas(kas?.reduce((a, b) => a + (b.tipe === 'masuk' ? Number(b.nominal) : -Number(b.nominal)), 0) ?? 0)
 
-      // Notifikasi
       setPendingAnggota(countPending ?? 0)
       setBelumBayarBulanIni(iuran?.filter((i) => i.status !== 'lunas').length ?? 0)
 
-      // Tunggakan: anggota yang belum bayar di lebih dari 1 periode
       if (iuran && iuran.length > 0) {
         const belumIds = iuran.filter((i) => i.status !== 'lunas').map((i) => i.anggota_id)
         const { data: anggotaBelum } = await supabase
@@ -83,7 +80,6 @@ export default function DashboardContent() {
         Halo, <span className="text-[#D4AF37] font-bold">{profile?.nama_lengkap || email}</span> — Role: {profile?.role || 'anggota'}
       </p>
 
-      {/* Statistik */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <StatCard icon={<Users />} label="Anggota Aktif" value={totalAnggota} />
         <StatCard icon={<TrendingUp />} label="Iuran Bulan Ini" value={`Rp ${iuranLunas.toLocaleString('id-ID')}`} />
@@ -91,14 +87,12 @@ export default function DashboardContent() {
         <StatCard icon={<Wallet />} label="Saldo Kas" value={`Rp ${saldoKas.toLocaleString('id-ID')}`} />
       </div>
 
-      {/* Notifikasi */}
       <div className="glass rounded-2xl p-6 mb-6">
         <h2 className="text-lg font-bold text-[#D4AF37] mb-4 flex items-center gap-2">
           <Bell size={20} /> Notifikasi & Tindakan
         </h2>
 
         <div className="space-y-3">
-          {/* Pending anggota */}
           {pendingAnggota > 0 && (
             <div className="flex items-center gap-3 bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-3">
               <UserCheck size={20} className="text-yellow-400" />
@@ -114,7 +108,6 @@ export default function DashboardContent() {
             </div>
           )}
 
-          {/* Belum bayar bulan ini */}
           {belumBayarBulanIni > 0 && (
             <div className="flex items-center gap-3 bg-red-500/10 border border-red-500/30 rounded-lg p-3">
               <Clock size={20} className="text-red-400" />
@@ -132,7 +125,6 @@ export default function DashboardContent() {
             </div>
           )}
 
-          {/* Tunggakan list */}
           {tunggakanList.length > 0 && (
             <div className="bg-orange-500/10 border border-orange-500/30 rounded-lg p-3">
               <div className="flex items-center gap-3 mb-2">
@@ -153,7 +145,6 @@ export default function DashboardContent() {
             </div>
           )}
 
-          {/* Absensi terakhir */}
           {absensiTerakhir && (
             <div className="flex items-center gap-3 bg-blue-500/10 border border-blue-500/30 rounded-lg p-3">
               <Calendar size={20} className="text-blue-400" />
@@ -171,7 +162,6 @@ export default function DashboardContent() {
             </div>
           )}
 
-          {/* Kalau tidak ada notifikasi */}
           {pendingAnggota === 0 && belumBayarBulanIni === 0 && tunggakanList.length === 0 && !absensiTerakhir && (
             <div className="flex items-center gap-3 bg-green-500/10 border border-green-500/30 rounded-lg p-3">
               <CheckCircle size={20} className="text-green-400" />
